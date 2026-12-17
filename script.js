@@ -35,6 +35,17 @@ function getStatus(date) {
     return { text: "Valid", cls: "" };
 }
 
+// Escape user text
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
 // Add document
 document.getElementById("documentForm")
 .addEventListener("submit", function(e) {
@@ -89,17 +100,6 @@ function deleteMember(id) {
     renderAll();
 }
 
-// Prevent HTML injection in displayed user text
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[char]);
-}
-
 // Render documents
 function renderDocuments() {
     const list = document.getElementById("documentList");
@@ -150,7 +150,7 @@ function renderExpiry() {
 
             return `
             <div class="expiry-item">
-                <span>${escapeHTML(d.name)} - ${d.expiry}</span>
+                <span>${escapeHTML(d.name)} - ${escapeHTML(d.expiry)}</span>
                 <span class="status ${status.cls}">${status.text}</span>
             </div>`;
         }).join("") || "<p>No expiry dates available.</p>";
@@ -175,7 +175,7 @@ function generateChecklist() {
 
         return `
         <div class="check-item">
-            <span>${item}</span>
+            <span>${escapeHTML(item)}</span>
             <span class="status ${found ? "" : "danger"}">
                 ${found ? "Available" : "Missing"}
             </span>

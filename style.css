@@ -61,6 +61,7 @@ header {
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
+    gap: 15px;
 }
 
 header p {
@@ -72,6 +73,9 @@ header p {
     background: white;
     padding: 12px 20px;
     border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 /* Pages */
@@ -87,7 +91,7 @@ header p {
     margin-bottom: 20px;
 }
 
-/* Dashboard Cards */
+/* Dashboard */
 .stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -120,6 +124,7 @@ header p {
     margin-bottom: 20px;
 }
 
+/* Buttons */
 button {
     background: #1d9975;
     color: white;
@@ -132,6 +137,16 @@ button {
 
 button:hover {
     background: #14785b;
+}
+
+.profile button {
+    margin: 0;
+    padding: 8px 12px;
+    background: #dc5555;
+}
+
+.profile button:hover {
+    background: #b83d3d;
 }
 
 /* Forms */
@@ -193,14 +208,14 @@ label {
 }
 
 @media(max-width: 600px) {
+    body {
+        display: block;
+    }
+
     .sidebar {
         width: 100%;
         height: auto;
         position: relative;
-    }
-
-    body {
-        display: block;
     }
 
     .sidebar nav {
@@ -228,6 +243,6 @@ label {
     }
 
     header {
-        gap: 10px;
+        flex-wrap: wrap;
     }
 }

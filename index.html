@@ -13,15 +13,15 @@
     <h2>📁 Keepora</h2>
 
     <nav>
-        <a href="#" onclick="showPage('dashboard')">🏠 Dashboard</a>
-        <a href="#" onclick="showPage('documents')">📄 My Documents</a>
-        <a href="#" onclick="showPage('family')">👨‍👩‍👧 Family Members</a>
-        <a href="#" onclick="showPage('expiry')">⏰ Expiry Tracker</a>
-        <a href="#" onclick="showPage('checklist')">✅ Smart Checklist</a>
+        <a href="#" onclick="showPage('dashboard'); return false;">🏠 Dashboard</a>
+        <a href="#" onclick="showPage('documents'); return false;">📄 My Documents</a>
+        <a href="#" onclick="showPage('family'); return false;">👨‍👩‍👧 Family Members</a>
+        <a href="#" onclick="showPage('expiry'); return false;">⏰ Expiry Tracker</a>
+        <a href="#" onclick="showPage('checklist'); return false;">✅ Smart Checklist</a>
     </nav>
 
     <div class="sidebar-bottom">
-        <a href="#" onclick="showPage('settings')">⚙ Settings</a>
+        <a href="#" onclick="showPage('settings'); return false;">⚙ Settings</a>
     </div>
 </div>
 
@@ -32,7 +32,11 @@
             <h2 id="pageTitle">Dashboard</h2>
             <p>Welcome back! Manage your documents easily.</p>
         </div>
-        <div class="profile">👤 User</div>
+
+        <div class="profile">
+            👤 Admin
+            <button onclick="logout()">Logout</button>
+        </div>
     </header>
 
     <!-- Dashboard -->
@@ -174,6 +178,7 @@
     <!-- Settings -->
     <section id="settings" class="page">
         <h2>Settings</h2>
+
         <div class="content-card">
             <p>Welcome to Keepora settings.</p>
             <button onclick="clearData()">Clear All Demo Data</button>
@@ -182,6 +187,8 @@
 
 </div>
 
+<script src="auth.js"></script>
 <script src="script.js"></script>
+
 </body>
 </html>

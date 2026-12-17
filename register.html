@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keepora | Register</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="login-container">
+
+    <div class="login-left">
+        <h1>📁 Keepora</h1>
+
+        <div>
+            <h2>Start Organizing<br>Your Documents.</h2>
+            <p>
+                Create your Keepora account and manage
+                important documents, family records
+                and expiry dates in one place.
+            </p>
+        </div>
+
+        <p class="copyright">© 2026 Keepora</p>
+    </div>
+
+    <div class="login-right">
+        <form id="registerForm">
+
+            <h2>Create Account</h2>
+            <p class="subtitle">Join Keepora today!</p>
+
+            <label>Full Name</label>
+            <input type="text" id="name"
+                placeholder="Enter your full name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <div class="password-box">
+                <input type="password" id="password"
+                    placeholder="Create password"
+                    minlength="6" required>
+                <span onclick="togglePassword('password')">Show</span>
+            </div>
+
+            <label>Confirm Password</label>
+            <div class="password-box">
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm password" required>
+                <span onclick="togglePassword('confirmPassword')">Show</span>
+            </div>
+
+            <p id="errorMessage"></p>
+
+            <button type="submit">Create Account</button>
+
+            <p class="footer-text">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+        </form>
+    </div>
+
+</div>
+
+<script src="auth.js"></script>
+</body>
+</html>
